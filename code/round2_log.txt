@@ -1,0 +1,150 @@
+<VERIAGENT_DATA>\defactify\fresh-test-1.parquet 5625
+<VERIAGENT_DATA>\defactify\fresh-test-3.parquet 5625
+<VERIAGENT_DATA>\genimage\fresh-val-1.parquet 1750
+<VERIAGENT_DATA>\genimage\fresh-val-3.parquet 1750
+fresh {(0, 0): 1750, (1, 1): 250, (1, 2): 250, (1, 3): 250, (1, 4): 250, (1, 6): 250, (1, 7): 250, (1, 8): 250}
+fresh_ood {(0, 0): 1914, (1, 1): 1876, (1, 2): 1863, (1, 3): 1887, (1, 4): 1854, (1, 5): 1856}
+fresh 3500 images; fake fraction 0.5
+fresh_ood 3000 images; fake fraction 0.5
+meta_aug 2595
+fresh exact duplicates of earlier images: 0
+fresh_ood exact duplicates of earlier images: 0
+clip fresh_blur done
+clip fresh_clean done
+clip fresh_jpeg50 done
+clip fresh_noise done
+clip fresh_ood_clean done
+clip meta_aug done
+dino fresh_blur done
+dino fresh_clean done
+dino fresh_jpeg50 done
+dino fresh_noise done
+dino fresh_ood_clean done
+dino meta_aug done
+sem fresh_blur done
+sem fresh_clean done
+sem fresh_jpeg50 done
+sem fresh_noise done
+sem fresh_ood_clean done
+sem meta_aug done
+{'freq': 5.256899981759489, 'ctx': 6.852299906313419, 'clip': 110.14915001578629, 'dino': 58.15749999601394, 'sem': 42.01660002581775, 'gpu': 'NVIDIA GeForce GTX 1650'}
+fp16 vs fp32 CLIP embeddings, 200 images: cosine min 0.99990 mean 0.99999
+seed 0 0.02 0.5 {'Additive gate + aug (ours)': 0.1, 'Additive gate, no aug': 0.1, 'Convex gate + aug': 0.1}
+seed 1 0.0 0.5 {'Additive gate + aug (ours)': 0.01, 'Additive gate, no aug': 0.1, 'Convex gate + aug': 0.1}
+seed 2 0.0 0.5 {'Additive gate + aug (ours)': 0.01, 'Additive gate, no aug': 1.0, 'Convex gate + aug': 0.01}
+logo ADM {'Best single agent': 0.835, 'Uniform average': 0.846, 'Logistic stacking': 0.85, 'Logistic stacking + aug': 0.834, 'Context stacking + aug': 0.832, 'Additive gate + aug (ours)': 0.835, 'Additive gate, no aug': 0.85, 'Convex gate + aug': 0.837}
+logo BigGAN {'Best single agent': 0.936, 'Uniform average': 0.95, 'Logistic stacking': 0.949, 'Logistic stacking + aug': 0.933, 'Context stacking + aug': 0.923, 'Additive gate + aug (ours)': 0.934, 'Additive gate, no aug': 0.946, 'Convex gate + aug': 0.917}
+logo GLIDE {'Best single agent': 0.928, 'Uniform average': 0.952, 'Logistic stacking': 0.947, 'Logistic stacking + aug': 0.944, 'Context stacking + aug': 0.939, 'Additive gate + aug (ours)': 0.941, 'Additive gate, no aug': 0.95, 'Convex gate + aug': 0.944}
+logo Midjourney {'Best single agent': 0.748, 'Uniform average': 0.78, 'Logistic stacking': 0.771, 'Logistic stacking + aug': 0.771, 'Context stacking + aug': 0.76, 'Additive gate + aug (ours)': 0.773, 'Additive gate, no aug': 0.774, 'Convex gate + aug': 0.77}
+logo SD15 {'Best single agent': 0.876, 'Uniform average': 0.865, 'Logistic stacking': 0.864, 'Logistic stacking + aug': 0.856, 'Context stacking + aug': 0.862, 'Additive gate + aug (ours)': 0.861, 'Additive gate, no aug': 0.866, 'Convex gate + aug': 0.861}
+logo VQDM {'Best single agent': 0.815, 'Uniform average': 0.842, 'Logistic stacking': 0.845, 'Logistic stacking + aug': 0.835, 'Context stacking + aug': 0.833, 'Additive gate + aug (ours)': 0.833, 'Additive gate, no aug': 0.843, 'Convex gate + aug': 0.835}
+logo Wukong {'Best single agent': 0.858, 'Uniform average': 0.893, 'Logistic stacking': 0.894, 'Logistic stacking + aug': 0.885, 'Context stacking + aug': 0.902, 'Additive gate + aug (ours)': 0.893, 'Additive gate, no aug': 0.896, 'Convex gate + aug': 0.885}
+
+== test best agent: clip
+Best single agent               auc=0.907 acc=0.822 ece=0.058 acc@80=0.880 calls=1.000 ms=833.362
+Uniform average                 auc=0.934 acc=0.854 ece=0.083 acc@80=0.912 calls=4.000 ms=963.940
+Logistic stacking               auc=0.935 acc=0.851 ece=0.041 acc@80=0.916 calls=4.000 ms=963.940
+Logistic stacking + aug         auc=0.923 acc=0.841 ece=0.027 acc@80=0.906 calls=4.000 ms=963.940
+Context stacking + aug          auc=0.925 acc=0.847 ece=0.037 acc@80=0.903 calls=4.000 ms=963.940
+Additive gate + aug (ours)      auc=0.926 acc=0.845 ece=0.042 acc@80=0.906 calls=4.000 ms=963.940
+Additive gate, no aug           auc=0.935 acc=0.851 ece=0.052 acc@80=0.915 calls=4.000 ms=963.940
+Convex gate + aug               auc=0.922 acc=0.843 ece=0.020 acc@80=0.907 calls=4.000 ms=963.940
+Planner, additive gate (ours)   auc=0.915 acc=0.844 ece=0.031 acc@80=0.903 calls=2.748 ms=753.029
+ bootstrap {'ours - Best single agent': [0.0184, 0.0132, 0.0239], 'ours - Uniform average': [-0.0093, -0.0117, -0.0071], 'ours - Logistic stacking + aug': [0.0016, 0.0006, 0.0025], 'ours - Context stacking + aug': [0.0004, -0.0013, 0.0021]}
+
+== jpeg50 best agent: clip
+Best single agent               auc=0.802 acc=0.717 ece=0.153 acc@80=0.761 calls=1.000 ms=833.362
+Uniform average                 auc=0.867 acc=0.783 ece=0.050 acc@80=0.836 calls=4.000 ms=963.940
+Logistic stacking               auc=0.857 acc=0.772 ece=0.090 acc@80=0.826 calls=4.000 ms=963.940
+Logistic stacking + aug         auc=0.852 acc=0.763 ece=0.090 acc@80=0.815 calls=4.000 ms=963.940
+Context stacking + aug          auc=0.849 acc=0.767 ece=0.059 acc@80=0.822 calls=4.000 ms=963.940
+Additive gate + aug (ours)      auc=0.856 acc=0.769 ece=0.085 acc@80=0.824 calls=4.000 ms=963.940
+Additive gate, no aug           auc=0.862 acc=0.777 ece=0.103 acc@80=0.830 calls=4.000 ms=963.940
+Convex gate + aug               auc=0.852 acc=0.767 ece=0.075 acc@80=0.816 calls=4.000 ms=963.940
+Planner, additive gate (ours)   auc=0.845 acc=0.765 ece=0.079 acc@80=0.820 calls=2.881 ms=844.231
+ bootstrap {'ours - Best single agent': [0.0529, 0.0453, 0.0606], 'ours - Uniform average': [-0.0124, -0.015, -0.0098], 'ours - Logistic stacking + aug': [0.0022, 0.0006, 0.0038], 'ours - Context stacking + aug': [0.0059, 0.0031, 0.0086]}
+
+== blur best agent: dino
+Best single agent               auc=0.813 acc=0.742 ece=0.077 acc@80=0.784 calls=1.000 ms=86.841
+Uniform average                 auc=0.819 acc=0.694 ece=0.147 acc@80=0.735 calls=4.000 ms=963.940
+Logistic stacking               auc=0.796 acc=0.695 ece=0.163 acc@80=0.741 calls=4.000 ms=963.940
+Logistic stacking + aug         auc=0.826 acc=0.745 ece=0.080 acc@80=0.795 calls=4.000 ms=963.940
+Context stacking + aug          auc=0.834 acc=0.759 ece=0.078 acc@80=0.806 calls=4.000 ms=963.940
+Additive gate + aug (ours)      auc=0.829 acc=0.754 ece=0.087 acc@80=0.800 calls=4.000 ms=963.940
+Additive gate, no aug           auc=0.801 acc=0.697 ece=0.185 acc@80=0.740 calls=4.000 ms=963.940
+Convex gate + aug               auc=0.835 acc=0.753 ece=0.081 acc@80=0.801 calls=4.000 ms=963.940
+Planner, additive gate (ours)   auc=0.826 acc=0.754 ece=0.082 acc@80=0.801 calls=3.106 ms=762.472
+ bootstrap {'ours - Best single agent': [0.0138, 0.0045, 0.0232], 'ours - Uniform average': [0.0085, 0.005, 0.0124], 'ours - Logistic stacking + aug': [0.0015, -0.0004, 0.0032], 'ours - Context stacking + aug': [-0.0067, -0.0093, -0.0041]}
+
+== ood best agent: clip
+Best single agent               auc=0.835 acc=0.762 ece=0.100 acc@80=0.809 calls=1.000 ms=833.362
+Uniform average                 auc=0.834 acc=0.750 ece=0.062 acc@80=0.792 calls=4.000 ms=963.939
+Logistic stacking               auc=0.837 acc=0.757 ece=0.102 acc@80=0.801 calls=4.000 ms=963.939
+Logistic stacking + aug         auc=0.836 acc=0.731 ece=0.122 acc@80=0.781 calls=4.000 ms=963.939
+Context stacking + aug          auc=0.824 acc=0.727 ece=0.123 acc@80=0.769 calls=4.000 ms=963.939
+Additive gate + aug (ours)      auc=0.835 acc=0.725 ece=0.149 acc@80=0.770 calls=4.000 ms=963.939
+Additive gate, no aug           auc=0.838 acc=0.752 ece=0.125 acc@80=0.798 calls=4.000 ms=963.939
+Convex gate + aug               auc=0.837 acc=0.743 ece=0.100 acc@80=0.789 calls=4.000 ms=963.939
+Planner, additive gate (ours)   auc=0.815 acc=0.720 ece=0.144 acc@80=0.763 calls=2.908 ms=818.852
+ bootstrap {'ours - Best single agent': [0.0021, -0.0061, 0.0099], 'ours - Uniform average': [0.0032, -0.0002, 0.0069], 'ours - Logistic stacking + aug': [0.0011, -0.0007, 0.0028], 'ours - Context stacking + aug': [0.0128, 0.0099, 0.0158]}
+
+== fresh best agent: clip
+Best single agent               auc=0.916 acc=0.837 ece=0.059 acc@80=0.897 calls=1.000 ms=833.362
+Uniform average                 auc=0.938 acc=0.861 ece=0.087 acc@80=0.918 calls=4.000 ms=963.940
+Logistic stacking               auc=0.942 acc=0.860 ece=0.043 acc@80=0.925 calls=4.000 ms=963.940
+Logistic stacking + aug         auc=0.930 acc=0.853 ece=0.018 acc@80=0.914 calls=4.000 ms=963.940
+Context stacking + aug          auc=0.933 acc=0.855 ece=0.037 acc@80=0.916 calls=4.000 ms=963.940
+Additive gate + aug (ours)      auc=0.933 acc=0.859 ece=0.039 acc@80=0.915 calls=4.000 ms=963.940
+Additive gate, no aug           auc=0.941 acc=0.862 ece=0.056 acc@80=0.923 calls=4.000 ms=963.940
+Convex gate + aug               auc=0.929 acc=0.853 ece=0.019 acc@80=0.913 calls=4.000 ms=963.940
+Planner, additive gate (ours)   auc=0.920 acc=0.856 ece=0.031 acc@80=0.910 calls=2.680 ms=739.724
+ bootstrap {'ours - Best single agent': [0.0151, 0.0099, 0.0201], 'ours - Uniform average': [-0.007, -0.0093, -0.0048], 'ours - Logistic stacking + aug': [0.0008, -0.0002, 0.0019], 'ours - Context stacking + aug': [-0.0021, -0.0038, -0.0005]}
+
+== fresh_jpeg50 best agent: clip
+Best single agent               auc=0.827 acc=0.739 ece=0.141 acc@80=0.791 calls=1.000 ms=833.362
+Uniform average                 auc=0.881 acc=0.792 ece=0.063 acc@80=0.853 calls=4.000 ms=963.940
+Logistic stacking               auc=0.878 acc=0.793 ece=0.082 acc@80=0.849 calls=4.000 ms=963.940
+Logistic stacking + aug         auc=0.872 acc=0.782 ece=0.076 acc@80=0.840 calls=4.000 ms=963.940
+Context stacking + aug          auc=0.873 acc=0.798 ece=0.049 acc@80=0.843 calls=4.000 ms=963.940
+Additive gate + aug (ours)      auc=0.874 acc=0.785 ece=0.079 acc@80=0.842 calls=4.000 ms=963.940
+Additive gate, no aug           auc=0.880 acc=0.794 ece=0.097 acc@80=0.850 calls=4.000 ms=963.940
+Convex gate + aug               auc=0.871 acc=0.783 ece=0.065 acc@80=0.842 calls=4.000 ms=963.940
+Planner, additive gate (ours)   auc=0.865 acc=0.787 ece=0.072 acc@80=0.840 calls=2.799 ms=831.081
+ bootstrap {'ours - Best single agent': [0.0453, 0.0381, 0.0527], 'ours - Uniform average': [-0.0083, -0.0105, -0.006], 'ours - Logistic stacking + aug': [0.0002, -0.0013, 0.0017], 'ours - Context stacking + aug': [-0.0002, -0.0028, 0.0022]}
+
+== fresh_blur best agent: dino
+Best single agent               auc=0.814 acc=0.728 ece=0.077 acc@80=0.786 calls=1.000 ms=86.841
+Uniform average                 auc=0.831 acc=0.708 ece=0.148 acc@80=0.752 calls=4.000 ms=963.940
+Logistic stacking               auc=0.823 acc=0.723 ece=0.158 acc@80=0.764 calls=4.000 ms=963.940
+Logistic stacking + aug         auc=0.847 acc=0.761 ece=0.082 acc@80=0.811 calls=4.000 ms=963.940
+Context stacking + aug          auc=0.850 acc=0.772 ece=0.073 acc@80=0.823 calls=4.000 ms=963.940
+Additive gate + aug (ours)      auc=0.846 acc=0.765 ece=0.085 acc@80=0.818 calls=4.000 ms=963.940
+Additive gate, no aug           auc=0.825 acc=0.722 ece=0.180 acc@80=0.761 calls=4.000 ms=963.940
+Convex gate + aug               auc=0.852 acc=0.763 ece=0.085 acc@80=0.814 calls=4.000 ms=963.940
+Planner, additive gate (ours)   auc=0.842 acc=0.765 ece=0.078 acc@80=0.820 calls=3.053 ms=749.806
+ bootstrap {'ours - Best single agent': [0.0307, 0.0209, 0.0403], 'ours - Uniform average': [0.0135, 0.0101, 0.0169], 'ours - Logistic stacking + aug': [-0.0023, -0.004, -0.0006], 'ours - Context stacking + aug': [-0.0057, -0.0082, -0.0033]}
+
+== fresh_noise best agent: clip
+Best single agent               auc=0.864 acc=0.724 ece=0.182 acc@80=0.776 calls=1.000 ms=833.362
+Uniform average                 auc=0.898 acc=0.801 ece=0.088 acc@80=0.861 calls=4.000 ms=963.940
+Logistic stacking               auc=0.900 acc=0.793 ece=0.127 acc@80=0.848 calls=4.000 ms=963.940
+Logistic stacking + aug         auc=0.891 acc=0.758 ece=0.158 acc@80=0.812 calls=4.000 ms=963.940
+Context stacking + aug          auc=0.898 acc=0.784 ece=0.138 acc@80=0.832 calls=4.000 ms=963.940
+Additive gate + aug (ours)      auc=0.895 acc=0.764 ece=0.160 acc@80=0.818 calls=4.000 ms=963.940
+Additive gate, no aug           auc=0.900 acc=0.798 ece=0.124 acc@80=0.854 calls=4.000 ms=963.940
+Convex gate + aug               auc=0.890 acc=0.752 ece=0.159 acc@80=0.809 calls=4.000 ms=963.940
+Planner, additive gate (ours)   auc=0.872 acc=0.765 ece=0.146 acc@80=0.818 calls=2.767 ms=747.296
+ bootstrap {'ours - Best single agent': [0.029, 0.0226, 0.0359], 'ours - Uniform average': [-0.0045, -0.0069, -0.002], 'ours - Logistic stacking + aug': [0.0018, 0.0007, 0.0029], 'ours - Context stacking + aug': [-0.005, -0.0069, -0.0032]}
+
+== fresh_ood best agent: clip
+Best single agent               auc=0.836 acc=0.759 ece=0.111 acc@80=0.807 calls=1.000 ms=833.362
+Uniform average                 auc=0.839 acc=0.737 ece=0.096 acc@80=0.782 calls=4.000 ms=963.939
+Logistic stacking               auc=0.842 acc=0.750 ece=0.138 acc@80=0.792 calls=4.000 ms=963.939
+Logistic stacking + aug         auc=0.834 acc=0.718 ece=0.159 acc@80=0.762 calls=4.000 ms=963.939
+Context stacking + aug          auc=0.824 acc=0.717 ece=0.154 acc@80=0.759 calls=4.000 ms=963.939
+Additive gate + aug (ours)      auc=0.835 acc=0.709 ece=0.184 acc@80=0.755 calls=4.000 ms=963.939
+Additive gate, no aug           auc=0.843 acc=0.744 ece=0.159 acc@80=0.788 calls=4.000 ms=963.939
+Convex gate + aug               auc=0.838 acc=0.726 ece=0.138 acc@80=0.771 calls=4.000 ms=963.939
+Planner, additive gate (ours)   auc=0.813 acc=0.706 ece=0.174 acc@80=0.749 calls=2.836 ms=781.783
+ bootstrap {'ours - Best single agent': [0.0011, -0.0068, 0.009], 'ours - Uniform average': [-0.0026, -0.0061, 0.001], 'ours - Logistic stacking + aug': [0.0025, 0.0009, 0.0043], 'ours - Context stacking + aug': [0.0131, 0.0101, 0.0159]}
+ROUND2_FINISHED

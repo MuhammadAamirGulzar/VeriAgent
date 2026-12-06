@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\caption{Round~2 results, mean of 3 seeds. \emph{Test}: round-1 test set. \emph{Fresh}: 3{,}500 untouched Tiny-GenImage images, clean and with JPEG quality 50, blur (radius 1) and Gaussian noise ($\sigma=6$, unseen in training). \emph{Defactify}: 3{,}000 untouched images. LOGO: leave-one-generator-out, 7 folds. ECE, calls and ms on Fresh. Best in bold. $^\ast$CLIP, or DINOv2 under blur.}
+\label{tab:v2}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+ & Test & \multicolumn{2}{c}{Fresh} & \multicolumn{3}{c}{Fresh, corrupted (AUC)} & & & & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+Method & AUC & AUC & ECE & JPEG 50 & Blur & Noise & Defactify & LOGO & Calls & ms \\
+\midrule
+Best single agent$^\ast$ & 0.907 & 0.916 & 0.059 & 0.827 & 0.814 & 0.864 & 0.836 & 0.856 & 1.00 & 833 \\
+\midrule
+Uniform average & 0.934 & 0.938 & 0.087 & \textbf{0.881} & 0.831 & 0.898 & 0.839 & \textbf{0.876} & 4.00 & 964 \\
+Logistic stacking & \textbf{0.935} & \textbf{0.942} & 0.043 & 0.878 & 0.823 & \textbf{0.900} & 0.842 & 0.874 & 4.00 & 964 \\
+Stacking + aug & 0.923 & 0.930 & \textbf{0.018} & 0.872 & 0.847 & 0.891 & 0.834 & 0.865 & 4.00 & 964 \\
+Context stacking + aug & 0.925 & 0.933 & 0.037 & 0.873 & 0.850 & 0.898 & 0.824 & 0.864 & 4.00 & 964 \\
+\midrule
+Convex gate + aug & 0.922 & 0.929 & 0.019 & 0.871 & \textbf{0.852} & 0.890 & 0.838 & 0.864 & 4.00 & 964 \\
+Additive gate, no aug & \textbf{0.935} & 0.941 & 0.056 & 0.880 & 0.825 & \textbf{0.900} & \textbf{0.843} & 0.875 & 4.00 & 964 \\
+Additive gate + aug (ours) & 0.926 & 0.933 & 0.039 & 0.874 & 0.846 & 0.895 & 0.835 & 0.867 & 4.00 & 964 \\
+Planner + additive gate (ours) & 0.915 & 0.920 & 0.031 & 0.865 & 0.842 & 0.872 & 0.813 & -- & 2.68 & 740 \\
+\bottomrule
+\end{tabular}
+\end{table*}

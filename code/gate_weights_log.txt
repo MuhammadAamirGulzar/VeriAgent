@@ -1,0 +1,8 @@
+Additive gate + aug (ours) clean {'clip': 0.613, 'dino': 0.704, 'freq': 0.296, 'sem': 0.17}
+Additive gate + aug (ours) jpeg50 {'clip': 0.549, 'dino': 0.692, 'freq': 0.3, 'sem': 0.175}
+Additive gate + aug (ours) blur {'clip': 0.573, 'dino': 0.707, 'freq': 0.269, 'sem': 0.172}
+Additive gate + aug (ours) noise {'clip': 0.636, 'dino': 0.711, 'freq': 0.3, 'sem': 0.168}
+Additive gate, no aug clean {'clip': 0.765, 'dino': 0.598, 'freq': 0.619, 'sem': 0.433}
+Additive gate, no aug jpeg50 {'clip': 0.689, 'dino': 0.581, 'freq': 0.62, 'sem': 0.438}
+Additive gate, no aug blur {'clip': 0.732, 'dino': 0.602, 'freq': 0.633, 'sem': 0.401}
+Additive gate, no aug noise {'clip': 0.779, 'dino': 0.602, 'freq': 0.617, 'sem': 0.435}

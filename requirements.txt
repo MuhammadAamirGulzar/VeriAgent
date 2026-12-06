@@ -1,0 +1,10 @@
+# versions used for the reported results (Python 3.13)
+torch==2.13.0
+transformers==5.17.0
+scikit-learn==1.9.0
+scipy==1.16.3
+numpy==2.2.6
+pillow==12.3.0
+pyarrow==24.0.0
+matplotlib==3.11.1
+huggingface_hub==1.33.0

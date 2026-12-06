@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{AUC of the additive gate + aug (ours) minus each baseline, with paired bootstrap 95\% interval (seed 0); bold if the interval excludes zero.}
+\label{tab:boot}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Test set & Best single & Uniform & Ctx.\ stacking \\
+\midrule
+Test & \textbf{$+$.018 [.013, .024]} & \textbf{$-$.009 [$-$.012, $-$.007]} & \phantom{$+$}.000 [$-$.001, .002] \\
+Fresh & \textbf{$+$.015 [.010, .020]} & \textbf{$-$.007 [$-$.009, $-$.005]} & \textbf{$-$.002 [$-$.004, $-$.001]} \\
+\quad JPEG 50 & \textbf{$+$.045 [.038, .053]} & \textbf{$-$.008 [$-$.011, $-$.006]} & \phantom{$+$}.000 [$-$.003, .002] \\
+\quad Blur & \textbf{$+$.031 [.021, .040]} & \textbf{$+$.014 [.010, .017]} & \textbf{$-$.006 [$-$.008, $-$.003]} \\
+\quad Noise & \textbf{$+$.029 [.023, .036]} & \textbf{$-$.004 [$-$.007, $-$.002]} & \textbf{$-$.005 [$-$.007, $-$.003]} \\
+Defactify & $+$.001 [$-$.007, .009] & $-$.003 [$-$.006, .001] & \textbf{$+$.013 [.010, .016]} \\
+\bottomrule
+\end{tabular}
+\end{table}

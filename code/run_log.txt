@@ -1,0 +1,353 @@
+main seed 0 0.0 0.3 1000000000.0
+main seed 1 0.05 0.1 1000000000.0
+main seed 2 0.0 0.3 1000000000.0
+nocal seed 0 0.05 0.2 1000000000.0
+nocal seed 1 0.1 0.3 1000000000.0
+nocal seed 2 0.05 0.0 1000000000.0
+logo ADM {'A1 CLIP': 0.835, 'A2 DINOv2': 0.712, 'A3 Frequency': 0.704, 'A4 Semantic': 0.673, 'Uniform average': 0.846, 'Logistic stacking': 0.85, 'Gated fusion (all)': 0.851, 'Fixed order + stop': 0.849, 'Random order + stop': 0.848, 'Planner (ours)': 0.847}
+logo BigGAN {'A1 CLIP': 0.908, 'A2 DINOv2': 0.804, 'A3 Frequency': 0.936, 'A4 Semantic': 0.783, 'Uniform average': 0.95, 'Logistic stacking': 0.949, 'Gated fusion (all)': 0.926, 'Fixed order + stop': 0.924, 'Random order + stop': 0.921, 'Planner (ours)': 0.92}
+logo GLIDE {'A1 CLIP': 0.928, 'A2 DINOv2': 0.836, 'A3 Frequency': 0.663, 'A4 Semantic': 0.887, 'Uniform average': 0.952, 'Logistic stacking': 0.947, 'Gated fusion (all)': 0.935, 'Fixed order + stop': 0.928, 'Random order + stop': 0.933, 'Planner (ours)': 0.907}
+logo Midjourney {'A1 CLIP': 0.748, 'A2 DINOv2': 0.693, 'A3 Frequency': 0.579, 'A4 Semantic': 0.728, 'Uniform average': 0.78, 'Logistic stacking': 0.771, 'Gated fusion (all)': 0.764, 'Fixed order + stop': 0.76, 'Random order + stop': 0.763, 'Planner (ours)': 0.759}
+logo SD15 {'A1 CLIP': 0.876, 'A2 DINOv2': 0.74, 'A3 Frequency': 0.597, 'A4 Semantic': 0.709, 'Uniform average': 0.865, 'Logistic stacking': 0.864, 'Gated fusion (all)': 0.854, 'Fixed order + stop': 0.848, 'Random order + stop': 0.849, 'Planner (ours)': 0.84}
+logo VQDM {'A1 CLIP': 0.815, 'A2 DINOv2': 0.738, 'A3 Frequency': 0.667, 'A4 Semantic': 0.638, 'Uniform average': 0.842, 'Logistic stacking': 0.845, 'Gated fusion (all)': 0.841, 'Fixed order + stop': 0.839, 'Random order + stop': 0.835, 'Planner (ours)': 0.837}
+logo Wukong {'A1 CLIP': 0.858, 'A2 DINOv2': 0.818, 'A3 Frequency': 0.718, 'A4 Semantic': 0.698, 'Uniform average': 0.893, 'Logistic stacking': 0.894, 'Gated fusion (all)': 0.885, 'Fixed order + stop': 0.883, 'Random order + stop': 0.884, 'Planner (ours)': 0.884}
+
+== test
+A1 CLIP               auc=0.907 acc=0.822 eer=0.175 ece=0.058 acc@80=0.880 calls=1.000 ms=833.362
+A2 DINOv2             auc=0.831 acc=0.755 eer=0.245 ece=0.065 acc@80=0.801 calls=1.000 ms=86.841
+A3 Frequency          auc=0.811 acc=0.729 eer=0.273 ece=0.021 acc@80=0.776 calls=1.000 ms=51.005
+A4 Semantic           auc=0.754 acc=0.684 eer=0.315 ece=0.036 acc@80=0.724 calls=1.000 ms=69.382
+Uniform average       auc=0.934 acc=0.854 eer=0.145 ece=0.083 acc@80=0.912 calls=4.000 ms=963.940
+Logistic stacking     auc=0.935 acc=0.851 eer=0.143 ece=0.041 acc@80=0.916 calls=4.000 ms=963.940
+Gated fusion (all)    auc=0.926 acc=0.848 eer=0.151 ece=0.041 acc@80=0.908 calls=4.000 ms=963.940
+Fixed order + stop    auc=0.923 acc=0.848 eer=0.151 ece=0.042 acc@80=0.907 calls=3.726 ms=829.329
+Random order + stop   auc=0.922 acc=0.847 eer=0.153 ece=0.047 acc@80=0.905 calls=3.190 ms=850.869
+Planner (ours)        auc=0.920 acc=0.847 eer=0.153 ece=0.046 acc@80=0.905 calls=3.082 ms=798.840
+Planner + verifier    auc=0.920 acc=0.847 eer=0.153 ece=0.046 acc@80=0.905 calls=3.082 ms=798.840
+Gated + verifier      auc=0.926 acc=0.848 eer=0.151 ece=0.041 acc@80=0.908 calls=4.000 ms=963.940
+
+== ood
+A1 CLIP               auc=0.835 acc=0.762 eer=0.238 ece=0.100 acc@80=0.809 calls=1.000 ms=833.362
+A2 DINOv2             auc=0.685 acc=0.623 eer=0.364 ece=0.165 acc@80=0.646 calls=1.000 ms=86.841
+A3 Frequency          auc=0.533 acc=0.520 eer=0.482 ece=0.171 acc@80=0.527 calls=1.000 ms=51.005
+A4 Semantic           auc=0.692 acc=0.642 eer=0.363 ece=0.040 acc@80=0.672 calls=1.000 ms=69.382
+Uniform average       auc=0.834 acc=0.750 eer=0.244 ece=0.062 acc@80=0.792 calls=4.000 ms=963.939
+Logistic stacking     auc=0.837 acc=0.757 eer=0.239 ece=0.102 acc@80=0.801 calls=4.000 ms=963.939
+Gated fusion (all)    auc=0.831 acc=0.753 eer=0.243 ece=0.091 acc@80=0.801 calls=4.000 ms=963.939
+Fixed order + stop    auc=0.827 acc=0.751 eer=0.244 ece=0.094 acc@80=0.799 calls=3.922 ms=914.111
+Random order + stop   auc=0.826 acc=0.751 eer=0.244 ece=0.098 acc@80=0.798 calls=3.390 ms=904.342
+Planner (ours)        auc=0.822 acc=0.750 eer=0.245 ece=0.105 acc@80=0.795 calls=3.125 ms=853.612
+Planner + verifier    auc=0.822 acc=0.750 eer=0.245 ece=0.105 acc@80=0.795 calls=3.125 ms=853.612
+Gated + verifier      auc=0.831 acc=0.753 eer=0.243 ece=0.091 acc@80=0.801 calls=4.000 ms=963.939
+
+== jpeg50
+A1 CLIP               auc=0.802 acc=0.717 eer=0.270 ece=0.153 acc@80=0.761 calls=1.000 ms=833.362
+A2 DINOv2             auc=0.795 acc=0.722 eer=0.277 ece=0.072 acc@80=0.768 calls=1.000 ms=86.841
+A3 Frequency          auc=0.726 acc=0.646 eer=0.341 ece=0.074 acc@80=0.684 calls=1.000 ms=51.005
+A4 Semantic           auc=0.683 acc=0.627 eer=0.370 ece=0.083 acc@80=0.646 calls=1.000 ms=69.382
+Uniform average       auc=0.867 acc=0.783 eer=0.215 ece=0.050 acc@80=0.836 calls=4.000 ms=963.940
+Logistic stacking     auc=0.857 acc=0.772 eer=0.222 ece=0.090 acc@80=0.826 calls=4.000 ms=963.940
+Gated fusion (all)    auc=0.855 acc=0.781 eer=0.218 ece=0.059 acc@80=0.834 calls=4.000 ms=963.940
+Fixed order + stop    auc=0.854 acc=0.781 eer=0.218 ece=0.059 acc@80=0.834 calls=3.828 ms=871.338
+Random order + stop   auc=0.850 acc=0.781 eer=0.218 ece=0.067 acc@80=0.833 calls=3.339 ms=881.010
+Planner (ours)        auc=0.850 acc=0.781 eer=0.218 ece=0.065 acc@80=0.833 calls=3.157 ms=822.102
+
+== blur
+A1 CLIP               auc=0.765 acc=0.685 eer=0.307 ece=0.158 acc@80=0.725 calls=1.000 ms=833.362
+A2 DINOv2             auc=0.813 acc=0.742 eer=0.256 ece=0.077 acc@80=0.784 calls=1.000 ms=86.841
+A3 Frequency          auc=0.379 acc=0.421 eer=0.595 ece=0.304 acc@80=0.397 calls=1.000 ms=51.005
+A4 Semantic           auc=0.708 acc=0.570 eer=0.345 ece=0.221 acc@80=0.593 calls=1.000 ms=69.382
+Uniform average       auc=0.819 acc=0.694 eer=0.255 ece=0.147 acc@80=0.735 calls=4.000 ms=963.940
+Logistic stacking     auc=0.796 acc=0.695 eer=0.275 ece=0.163 acc@80=0.741 calls=4.000 ms=963.940
+Gated fusion (all)    auc=0.794 acc=0.693 eer=0.276 ece=0.164 acc@80=0.741 calls=4.000 ms=963.940
+Fixed order + stop    auc=0.792 acc=0.692 eer=0.278 ece=0.166 acc@80=0.740 calls=3.867 ms=887.544
+Random order + stop   auc=0.795 acc=0.694 eer=0.274 ece=0.169 acc@80=0.742 calls=3.399 ms=868.619
+Planner (ours)        auc=0.793 acc=0.694 eer=0.276 ece=0.168 acc@80=0.742 calls=3.492 ms=870.837
+{
+ "seed": 0,
+ "lam": 0.0,
+ "tau_h": 0.3,
+ "tau_c": 1000000000.0,
+ "test": {
+  "curve": [
+   {
+    "lam": 0.0,
+    "auc": 0.9253978775510204,
+    "ms": 944.0003895312548,
+    "calls": 3.496857166290283
+   },
+   {
+    "lam": 0.02,
+    "auc": 0.9254520816326531,
+    "ms": 932.7030262500048,
+    "calls": 3.6865713596343994
+   },
+   {
+    "lam": 0.05,
+    "auc": 0.9232597551020408,
+    "ms": 827.723595097661,
+    "calls": 2.865142822265625
+   },
+   {
+    "lam": 0.1,
+    "auc": 0.9088698775510203,
+    "ms": 630.356651738286,
+    "calls": 2.5271427631378174
+   },
+   {
+    "lam": 0.2,
+    "auc": 0.8995281632653062,
+    "ms": 496.18676038086414,
+    "calls": 2.3262856006622314
+   },
+   {
+    "lam": 0.4,
+    "auc": 0.8749492244897961,
+    "ms": 103.13104291260242,
+    "calls": 1.7342857122421265
+   }
+  ],
+  "usage": [
+   0.8119999766349792,
+   0.8108571171760559,
+   0.6399999856948853,
+   0.6880000233650208
+  ],
+  "trigger": {
+   "Planner + verifier": 0.0,
+   "Gated + verifier": 0.0
+  },
+  "bootstrap": {
+   "gated - A1 CLIP": [
+    0.019229711931207368,
+    0.015021837533778795,
+    0.023548545744392024
+   ],
+   "gated - uniform": [
+    -0.008542332958669997,
+    -0.011980467562542929,
+    -0.00508566536131441
+   ],
+   "gated - stacking": [
+    -0.009206297336556472,
+    -0.011845092513047028,
+    -0.006732740702787842
+   ],
+   "planner - gated": [
+    -0.007940625053646143,
+    -0.010858966319929931,
+    -0.005208468043379511
+   ]
+  }
+ },
+ "ood": {
+  "curve": [
+   {
+    "lam": 0.0,
+    "auc": 0.8331222222222223,
+    "ms": 938.1805042773485,
+    "calls": 3.3386666774749756
+   },
+   {
+    "lam": 0.02,
+    "auc": 0.829760888888889,
+    "ms": 926.126427128911,
+    "calls": 3.48799991607666
+   },
+   {
+    "lam": 0.05,
+    "auc": 0.822452,
+    "ms": 855.0228504687548,
+    "calls": 2.932666778564453
+   },
+   {
+    "lam": 0.1,
+    "auc": 0.7933644444444444,
+    "ms": 708.8233875781298,
+    "calls": 2.5996665954589844
+   },
+   {
+    "lam": 0.2,
+    "auc": 0.7623920000000001,
+    "ms": 542.9529652148485,
+    "calls": 2.376666784286499
+   },
+   {
+    "lam": 0.4,
+    "auc": 0.6706866666666668,
+    "ms": 105.55175061523914,
+    "calls": 1.7366666793823242
+   }
+  ],
+  "usage": [
+   0.8960000276565552,
+   0.9490000009536743,
+   0.5423333048820496,
+   0.6349999904632568
+  ],
+  "trigger": {
+   "Planner + verifier": 0.0,
+   "Gated + verifier": 0.0
+  },
+  "bootstrap": {
+   "gated - A1 CLIP": [
+    -0.003655195955301396,
+    -0.010210215718481738,
+    0.0026216914908761173
+   ],
+   "gated - uniform": [
+    -0.0025418974085688498,
+    -0.00783280530733082,
+    0.002571157018093585
+   ],
+   "gated - stacking": [
+    -0.005629051701516531,
+    -0.009590033974780749,
+    -0.0019265788969324022
+   ],
+   "planner - gated": [
+    -0.008774696867388802,
+    -0.013406107083049712,
+    -0.004530724643626023
+   ]
+  }
+ },
+ "jpeg50": {
+  "curve": [
+   {
+    "lam": 0.0,
+    "auc": 0.8514987755102041,
+    "ms": 933.688194707036,
+    "calls": 3.2839999198913574
+   },
+   {
+    "lam": 0.02,
+    "auc": 0.8524462040816326,
+    "ms": 905.4600452929735,
+    "calls": 3.536285638809204
+   },
+   {
+    "lam": 0.05,
+    "auc": 0.8463874285714286,
+    "ms": 774.4576649218798,
+    "calls": 2.848285675048828
+   },
+   {
+    "lam": 0.1,
+    "auc": 0.8433937959183673,
+    "ms": 660.629112675786,
+    "calls": 2.7228572368621826
+   },
+   {
+    "lam": 0.2,
+    "auc": 0.8404602448979591,
+    "ms": 537.3792957812548,
+    "calls": 2.4965715408325195
+   },
+   {
+    "lam": 0.4,
+    "auc": 0.8268751020408164,
+    "ms": 107.24851270020008,
+    "calls": 1.8480000495910645
+   }
+  ],
+  "usage": [
+   0.8197143077850342,
+   0.923714280128479,
+   0.6277142763137817,
+   0.5854285955429077
+  ],
+  "trigger": {},
+  "bootstrap": {
+   "gated - A1 CLIP": [
+    0.05052810715595575,
+    0.04182273369051122,
+    0.05950782762339499
+   ],
+   "gated - uniform": [
+    -0.01471948611790174,
+    -0.018956975188467874,
+    -0.010624561408235835
+   ],
+   "gated - stacking": [
+    -0.004637236666308563,
+    -0.009067833810329,
+    -0.00027199135515556616
+   ],
+   "planner - gated": [
+    -0.00469410646193896,
+    -0.00741695697948965,
+    -0.0018772068174151891
+   ]
+  }
+ },
+ "blur": {
+  "curve": [
+   {
+    "lam": 0.0,
+    "auc": 0.7923939591836735,
+    "ms": 955.3939442187548,
+    "calls": 3.8528571128845215
+   },
+   {
+    "lam": 0.02,
+    "auc": 0.7919430204081633,
+    "ms": 950.836876347661,
+    "calls": 3.873142957687378
+   },
+   {
+    "lam": 0.05,
+    "auc": 0.7879554285714285,
+    "ms": 895.4774403125048,
+    "calls": 3.3537142276763916
+   },
+   {
+    "lam": 0.1,
+    "auc": 0.7784004897959185,
+    "ms": 653.4178700000048,
+    "calls": 3.0911428928375244
+   },
+   {
+    "lam": 0.2,
+    "auc": 0.757720163265306,
+    "ms": 447.88198132812977,
+    "calls": 2.7891428470611572
+   },
+   {
+    "lam": 0.4,
+    "auc": 0.7147075918367347,
+    "ms": 114.81190533936024,
+    "calls": 2.0637142658233643
+   }
+  ],
+  "usage": [
+   0.8845714330673218,
+   0.8500000238418579,
+   0.9148571491241455,
+   0.8251428604125977
+  ],
+  "trigger": {},
+  "bootstrap": {
+   "gated - A2 DINOv2": [
+    -0.020986834072096245,
+    -0.035508071663170965,
+    -0.0059064422570209016
+   ],
+   "gated - uniform": [
+    -0.026206847518703454,
+    -0.03276613033058462,
+    -0.019045149370676785
+   ],
+   "gated - stacking": [
+    -0.003190184512236616,
+    -0.008322792948099822,
+    0.0019106672029009233
+   ],
+   "planner - gated": [
+    -0.0007513899224040724,
+    -0.004100286181502882,
+    0.0025915635529752123
+   ]
+  }
+ }
+}

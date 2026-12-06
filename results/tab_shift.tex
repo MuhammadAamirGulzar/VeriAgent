@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\caption{AUC under distribution shift (mean of 3 seeds). LOGO: leave-one-generator-out, mean of 7 folds.}
+\label{tab:shift}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & LOGO & Defactify & JPEG 50 & Blur \\
+\midrule
+CLIP probe & 0.852 & 0.835 & 0.802 & 0.765 \\
+DINOv2 probe & 0.763 & 0.685 & 0.795 & 0.813 \\
+Frequency & 0.695 & 0.533 & 0.726 & 0.379 \\
+Semantic & 0.731 & 0.692 & 0.683 & 0.708 \\
+\midrule
+Uniform average & \textbf{0.876} & 0.834 & \textbf{0.867} & \textbf{0.819} \\
+Logistic stacking & 0.874 & \textbf{0.837} & 0.857 & 0.796 \\
+Convex gate (all) & 0.865 & 0.831 & 0.855 & 0.794 \\
+\midrule
+Fixed order + stop & 0.861 & 0.827 & 0.854 & 0.792 \\
+Random order + stop & 0.862 & 0.826 & 0.850 & 0.795 \\
+Learned planner & 0.856 & 0.822 & 0.850 & 0.793 \\
+\bottomrule
+\end{tabular}
+\end{table}
