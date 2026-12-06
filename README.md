@@ -106,3 +106,7 @@ python make_figures_v2.py          # ../figs/curves_v2.pdf
 - `posthoc_v2.py` holds comparisons that were chosen after seeing the results, and they should be read as such.
 - Planner costs are measured latencies on our machine, so planner numbers will differ on other hardware.
 - `run_log.txt` and `round2_log.txt` are the console output of the original runs. Local data paths in them are replaced by `<VERIAGENT_DATA>`.
+
+## Licence
+
+The code is released under the MIT License (see `LICENSE`). The datasets keep their own licences.
